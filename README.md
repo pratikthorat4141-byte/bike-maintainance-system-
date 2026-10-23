@@ -101,3 +101,98 @@ bike-maintenance-system/
 ## Important note
 
 The original uploaded archive only contained root-level package metadata and did not include its referenced `server/` or `client/` application source. This is a rebuilt implementation, not a recovery of the missing original source code.
+## Project Setup and Installation
+
+### Prerequisites
+
+Install the following software before running the project:
+
+- Node.js (LTS version recommended)
+- npm (included with Node.js)
+- Git
+- Visual Studio Code (recommended)
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/pratikthorat4141-byte/bike-maintainance-system-.git
+```
+
+### Step 2: Navigate to the Project Directory
+
+```bash
+cd bike-maintainance-system-
+```
+
+### Step 3: Install Dependencies
+
+Install the root, frontend, and backend dependencies:
+
+```bash
+npm run install:all
+```
+
+### Step 4: Start the Application
+
+Run the frontend and backend development servers:
+
+```bash
+npm run dev
+```
+
+### Step 5: Open the Application
+
+Frontend:
+http://localhost:5173
+
+Backend Health Check:
+http://localhost:5000/api/health
+
+### Project Structure
+
+```text
+bike-maintainance-system-/
+├── client/
+│   ├── src/
+│   │   ├── App.jsx
+│   │   ├── main.jsx
+│   │   └── styles.css
+│   ├── index.html
+│   ├── package.json
+│   └── vite.config.js
+├── server/
+│   ├── data/
+│   │   └── db.json
+│   ├── src/
+│   │   ├── server.js
+│   │   └── store.js
+│   └── package.json
+├── .gitignore
+├── package.json
+├── package-lock.json
+├── LICENSE
+└── README.md
+```
+
+### Key Features
+
+- Bike registration and management
+- Maintenance and repair records
+- Service expense tracking
+- Odometer and service interval monitoring
+- Maintenance history
+- Upcoming service reminders
+- Dashboard with maintenance statistics
+
+### Troubleshooting
+
+If dependency installation fails, verify your Node.js and npm versions:
+
+```bash
+node --version
+npm --version
+```
+
+If a port is already in use, stop the other process or configure an available port before restarting the application.
+
+**Note:** The frontend and backend must both be running for features that depend on the API.
