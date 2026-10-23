@@ -1,32 +1,13 @@
 {
-  "name": "bike-maintenance-tracker",
+  "name": "bike-maintenance-system",
   "version": "1.0.0",
-  "description": "Bike maintenance tracker to add track wear on parts and service intervals",
-  "main": "server/server.js",
+  "private": true,
+  "description": "Full-stack bike maintenance management system with service reminders and maintenance history.",
   "scripts": {
-    "start": "if-env NODE_ENV=production && npm run start:prod || npm run start:dev",
-    "start:prod": "cd server && npm start",
-    "start:dev": "concurrently \"cd server && npm run watch\" \"cd client && npm start\"",
-    "develop": "concurrently \"cd server && npm run watch\" \"cd client && npm start\"",
-    "install": "cd server && npm i && cd ../client && npm i",
-    "heroku-postbuild": "cd client && npm run build"
+    "install:all": "npm install && npm install --prefix server && npm install --prefix client",
+    "dev": "concurrently -k \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "start": "npm run start --prefix server",
+    "build": "npm run build --prefix client"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/ds1242/bike-maintenance-tracker.git"
-  },
-  "keywords": [],
-  "author": "David Shaw",
-  "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/ds1242/bike-maintenance-tracker/issues"
-  },
-  "homepage": "https://github.com/ds1242/bike-maintenance-tracker#readme",
-  "devDependencies": {
-    "concurrently": "^6.2.1"
-  },
-  "dependencies": {
-    "bootstrap-icons": "^1.5.0",
-    "if-env": "^1.0.4"
-  }
+  "devDependencies": { "concurrently": "^9.1.2" }
 }
